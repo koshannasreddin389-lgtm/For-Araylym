@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#170d25">
+  <title>For Арайлым ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="aurora"></div>
+  <div class="moon-glow"><span>☾</span></div>
+  <div class="stars" id="stars"></div>
+  <div class="shooting-stars" id="shootingStars"></div>
+  <div class="bokeh" id="bokeh"></div>
+  <div class="petals" id="petals"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <main>
+    <section class="screen active" id="welcome">
+      <div class="eyebrow">A LITTLE WORLD FOR YOU</div>
+      <div class="heart-orbit"><span>♥</span></div>
+      <p class="small-label">АРАЙЛЫМҒА АРНАЛАДЫ</p>
+      <h1>Арайлым...</h1>
+      <p class="lead">Саған айтқым келген бірнеше сөзім бар.</p>
+      <button class="primary" data-go="question">Ашу <span>✦</span></button>
+      <p class="hint">кішкентай ғана әлем, шын көңілден</p>
+    </section>
+
+    <section class="screen" id="question">
+      <p class="small-label">БІР ҒАНА СҰРАҒЫМ БАР</p>
+      <h2>Мені кешіре аласың ба?</h2>
+      <p class="body-copy">Егер көңіліңе тиген болсам, кешірім сұраймын. Сені ренжіту ойымда болған жоқ.</p>
+      <div class="button-row">
+        <button class="primary" id="yesBtn">Кешіремін ❤️</button>
+        <button class="secondary" id="noBtn">Әлі дайын емеспін</button>
+      </div>
+      <p class="hint" id="answerHint">Қандай шешім қабылдасаң да, оны құрметтеймін.</p>
+      <button class="text-link" data-go="reasons">Саған тағы бір кішкентай тосынсыйым бар ✨</button>
+    </section>
+
+
+    <section class="screen" id="reasons">
+      <p class="small-label">КІШКЕНТАЙ ҒАНА БЕТ</p>
+      <h2>Саған арналған 3 жылы сөз</h2>
+      <p class="body-copy">Әр жұлдызды басып көр. Ішінде саған арналған бір жақсы тілек бар.</p>
+      <div class="wish-stars">
+        <button class="wish-star" data-wish="Саған әр күнің қуаныш пен жақсы жаңалыққа толы болсын деймін.">✦<span>1</span></button>
+        <button class="wish-star" data-wish="Армандарың орындалып, өзіңе сенімің ешқашан жоғалмасын.">✧<span>2</span></button>
+        <button class="wish-star" data-wish="Жүзіңнен күлкі, жүрегіңнен тыныштық кетпесін.">✦<span>3</span></button>
+      </div>
+      <p class="wish-result" id="wishResult" aria-live="polite">Бір жұлдызды таңда ✨</p>
+      <button class="primary" data-go="compliment">Әрі қарай <span>→</span></button>
+    </section>
+
+    <section class="screen" id="compliment">
+      <p class="small-label">САҒАН АРНАЛҒАН</p>
+      <div class="gift-box" id="giftBox" role="button" tabindex="0" aria-label="Сыйлықты ашу">🎁</div>
+      <h2>Кішкентай сыйлықты аш</h2>
+      <p class="body-copy">Қорапты бас — ішінде саған арналған жылы сөз бар.</p>
+      <div class="compliment-card" id="complimentCard">Арайлым, сенің көңілің мен сезімің маңызды. Әрдайым бақытты бол! ❤️</div>
+      <button class="primary" data-go="letter">Хатқа өту <span>→</span></button>
+    </section>
+
+    <section class="screen" id="letter">
+      <p class="small-label">ЖҮРЕКТЕН ШЫҚҚАН СӨЗДЕР</p>
+      <h2>Арайлым, саған...</h2>
+      <article class="letter">
+        <div class="letter-top">♡ &nbsp; Кішкентай хат &nbsp; ♡</div>
+        <p>Кейде сөзбен жеткізу қиын, бірақ саған бір нәрсені айтқым келеді.</p>
+        <p>Егер әрекетіммен немесе сөзіммен көңіліңе тиген болсам, шын жүректен кешірім сұраймын. Сені ренжіткенімді түсінемін және бұған бейжай қарамаймын.</p>
+        <p>Мен үшін сенің сезімің маңызды. Қателігімді түсініп, оны түзетуге тырысамын. Саған уақыт керек болса, асықтырмаймын.</p>
+        <p class="signature">Ізгі ниетпен ❤️</p>
+      </article>
+      <button class="primary" data-go="ending">Келесі бетке <span>→</span></button>
+    </section>
+
+    <section class="screen" id="ending">
+      <div class="final-heart">♥</div>
+      <p class="small-label">ОСЫ СӨЗДЕРДІ ҰМЫТПА</p>
+      <h2>Сенің көңілің маңызды.</h2>
+      <p class="body-copy">Жауабың қандай болса да, саған құрметпен қараймын. Осы кішкентай сайтты шын көңіліммен арнадым.</p>
+      <button class="secondary" data-go="welcome">Басынан көру ↺</button>
+      <p class="hint">For Арайлым ❤️</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

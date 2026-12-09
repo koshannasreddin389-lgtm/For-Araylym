@@ -1,0 +1,83 @@
+* { box-sizing: border-box; }
+:root { --pink:#ff8ebd; --soft:#ffd4e6; --purple:#b89aff; }
+body {
+  margin:0; min-height:100vh; overflow-x:hidden; color:#fff3fa;
+  background: radial-gradient(ellipse at 50% 15%, #442044 0%, #21132f 42%, #100d20 100%);
+  font-family:"Manrope",sans-serif; display:grid; place-items:center;
+}
+.aurora {
+  position:fixed; inset:-30%; pointer-events:none; opacity:.5; filter:blur(70px);
+  background:radial-gradient(ellipse at 30% 35%,#a13d81 0,transparent 35%),
+             radial-gradient(ellipse at 70% 60%,#57449b 0,transparent 38%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform:translate(4%, -3%) rotate(8deg) scale(1.08); } }
+.stars,.hearts { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+.star { position:absolute; width:3px;height:3px;border-radius:50%;background:#fff;
+  box-shadow:0 0 10px 2px #ffc8e5; animation:twinkle 3s infinite ease-in-out; }
+@keyframes twinkle { 50% { opacity:.2; transform:scale(.55); } }
+.float-heart { position:absolute; color:#ff9bc7; opacity:0; animation:floatUp 8s linear infinite; }
+@keyframes floatUp { 10%{opacity:.5} 100%{transform:translateY(-110vh) rotate(25deg);opacity:0} }
+main { width:min(92vw,720px); min-height:620px; display:grid; place-items:center; padding:28px 0; position:relative; z-index:1; }
+.screen {
+  display:none; width:100%; text-align:center; padding:clamp(24px,6vw,54px);
+  border:1px solid rgba(255,210,235,.18); border-radius:30px;
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
+  box-shadow:0 25px 90px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.12);
+  backdrop-filter:blur(16px); animation:appear .7s ease both;
+}
+.screen.active { display:block; }
+@keyframes appear { from{opacity:0;transform:translateY(16px) scale(.985)} to{opacity:1;transform:none} }
+.eyebrow,.small-label,.letter-top { letter-spacing:3px; font-size:10px; color:#e9b9d6; font-weight:700; }
+h1,h2,.lead,.letter p,.signature { font-family:"Bad Script",cursive; font-weight:400; }
+h1 { font-size:clamp(48px,10vw,78px); margin:14px 0 4px; color:#ffe3f0; text-shadow:0 0 30px #e86cae55; }
+h2 { font-size:clamp(34px,7vw,52px); line-height:1.35; margin:12px 0 16px; color:#ffe1ef; }
+.lead { font-size:clamp(20px,4vw,26px); color:#f4cce0; margin:0 0 28px; }
+.body-copy { max-width:510px; margin:0 auto 28px; line-height:1.9; color:#e9d6e4; font-size:14px; }
+.small-label { margin:0 0 12px; }
+.heart-orbit { width:104px;height:104px;margin:28px auto 24px;border:1px solid #ffafd566;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 45px #f76cb533;position:relative; }
+.heart-orbit:before,.heart-orbit:after { content:"";position:absolute;inset:-10px;border:1px solid #d9a6ff44;border-radius:50%;animation:spin 12s linear infinite; }
+.heart-orbit:after { inset:-20px; animation-direction:reverse; animation-duration:18s; }
+.heart-orbit span { color:#ff9dc9;font-size:43px;text-shadow:0 0 24px #ff75b9;animation:pulse 1.8s infinite; }
+@keyframes spin { to{transform:rotate(360deg)} } @keyframes pulse { 50%{transform:scale(1.16)} }
+button { font:600 13px "Manrope",sans-serif; cursor:pointer; border:0; border-radius:999px; padding:15px 25px; transition:.25s; }
+button:hover { transform:translateY(-3px); filter:brightness(1.1); }
+.primary { color:#38172d; background:linear-gradient(110deg,#ffc0dc,#d9b6ff); box-shadow:0 8px 28px #e879b944; }
+.primary span { margin-left:8px; }
+.secondary { color:#f7d9eb; background:rgba(255,255,255,.07); border:1px solid #f3c6e655; }
+.button-row { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
+.hint { font-size:11px; color:#bda8bd; margin:24px 0 0; }
+.letter { text-align:left; margin:22px auto 26px; max-width:530px; padding:28px clamp(20px,5vw,42px); border-radius:8px 22px 8px 22px;
+  color:#55384d; background:linear-gradient(135deg,#fff0f6,#f4ddeb); box-shadow:0 15px 45px #08051066; position:relative; }
+.letter:before { content:"";position:absolute;inset:9px;border:1px solid #c88eae66;border-radius:5px 17px 5px 17px;pointer-events:none; }
+.letter-top { color:#a56c91; text-align:center; letter-spacing:2px; margin-bottom:16px; }
+.letter p { font-size:clamp(17px,3.6vw,21px); line-height:1.8; margin:0 0 12px; position:relative; }
+.letter .signature { text-align:right; color:#a34c7d; font-size:23px; margin-top:18px; }
+.final-heart { font-size:65px; color:#ff9bc8; text-shadow:0 0 35px #ff7ab9; animation:pulse 1.8s infinite; margin-bottom:14px; }
+@media(max-width:520px){ main{min-height:100vh} .screen{padding:30px 20px;border-radius:24px} .button-row button{width:100%} }
+
+/* Extra dreamy background decorations */
+.moon-glow{position:fixed;top:7%;right:9%;width:110px;height:110px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(255,222,240,.18),transparent 70%);filter:drop-shadow(0 0 28px rgba(255,190,225,.45));pointer-events:none;z-index:0}
+.moon-glow span{color:#ffe2f2;font-size:66px;opacity:.8;text-shadow:0 0 28px #ffb9df;animation:moonFloat 6s ease-in-out infinite}
+@keyframes moonFloat{50%{transform:translateY(-9px) rotate(-8deg);opacity:1}}
+.bokeh,.petals,.shooting-stars{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.bokeh-dot{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,190,225,.42),rgba(211,157,255,.08) 55%,transparent 72%);animation:bokehPulse 5s ease-in-out infinite alternate}
+@keyframes bokehPulse{to{transform:scale(1.7);opacity:.25}}
+.shooting-star{position:absolute;width:110px;height:1px;background:linear-gradient(90deg,transparent,#fff,#ffc8e6,transparent);filter:drop-shadow(0 0 5px #ffc8e6);transform:rotate(-28deg);opacity:0;animation:shoot 5.5s linear infinite}
+@keyframes shoot{0%,72%{opacity:0;transform:translate(0,0) rotate(-28deg)}74%{opacity:1}88%{opacity:0;transform:translate(-260px,130px) rotate(-28deg)}100%{opacity:0}}
+.petal{position:absolute;top:-35px;width:13px;height:19px;border-radius:90% 5% 90% 5%;background:linear-gradient(135deg,#ffd8e9,#d979aa);opacity:0;filter:drop-shadow(0 0 5px #f49ac4);animation:petalFall 12s linear infinite}
+@keyframes petalFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0)}12%{opacity:.55}85%{opacity:.4}100%{opacity:0;transform:translate3d(90px,110vh,0) rotate(520deg)}}
+@media(max-width:520px){.moon-glow{top:3%;right:3%;transform:scale(.65);transform-origin:top right}}
+
+/* Extra interactive pages */
+.wish-stars{display:flex;justify-content:center;gap:clamp(16px,6vw,42px);margin:28px 0}
+.wish-star{width:78px;height:78px;border-radius:50%;padding:0;background:radial-gradient(circle,#f9c9e7aa,#9d75c544 70%);border:1px solid #ffd4eb88;color:#ffe6f4;font-size:35px;box-shadow:0 0 30px #ec8ac044;position:relative}
+.wish-star span{position:absolute;bottom:8px;right:12px;font:10px Manrope,sans-serif;color:#ffe1f0}
+.wish-star:hover{transform:translateY(-7px) scale(1.08)}
+.wish-result{min-height:58px;max-width:430px;margin:0 auto 22px;color:#ffe0ef;font-family:"Bad Script",cursive;font-size:22px;line-height:1.6}
+.gift-box{font-size:86px;cursor:pointer;display:inline-block;margin:5px auto 10px;filter:drop-shadow(0 0 20px #f28abd66);animation:giftBounce 2s ease-in-out infinite}
+@keyframes giftBounce{50%{transform:translateY(-8px) rotate(4deg)}}
+.compliment-card{max-width:430px;margin:0 auto 24px;padding:18px 22px;border:1px solid #ffd0e755;border-radius:18px;background:#ffffff0c;color:#f8d9e9;line-height:1.8;opacity:0;transform:translateY(8px);transition:.45s;pointer-events:none}
+.compliment-card.revealed{opacity:1;transform:none}
+.text-link{display:block;margin:18px auto 0;padding:8px 12px;background:transparent;color:#eec9e4;border:0;font-size:12px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:520px){.wish-star{width:65px;height:65px;font-size:29px}}
